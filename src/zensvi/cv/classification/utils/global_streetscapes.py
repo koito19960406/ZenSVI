@@ -6,9 +6,13 @@ import torchvision
 from torch import nn
 
 # dict2idx -------------------------------------
+# The index order must match the "class_mapping" stored in each checkpoint on
+# Hugging Face (pihalf/gss-models), which is what the original Global Streetscapes
+# inference code uses (ualsg/global-streetscapes, code/model_training/context/inference.py).
+# It is not alphabetical. Check with: torch.load(ckpt, map_location="cpu")["class_mapping"].
 weather_dict2idx = {
-    "label2index": {"clear": 0, "cloudy": 1, "foggy": 2, "rainy": 3, "snowy": 4},
-    "index2label": {0: "clear", 1: "cloudy", 2: "foggy", 3: "rainy", 4: "snowy"},
+    "label2index": {"clear": 0, "cloudy": 1, "snowy": 2, "foggy": 3, "rainy": 4},
+    "index2label": {0: "clear", 1: "cloudy", 2: "snowy", 3: "foggy", 4: "rainy"},
 }
 
 glare_dict2idx = {
@@ -17,8 +21,8 @@ glare_dict2idx = {
 }
 
 lighting_dict2idx = {
-    "label2index": {"day": 0, "dusk/dawn": 1, "night": 2},
-    "index2label": {0: "day", 1: "dusk/dawn", 2: "night"},
+    "label2index": {"day": 0, "night": 1, "dusk/dawn": 2},
+    "index2label": {0: "day", 1: "night", 2: "dusk/dawn"},
 }
 
 panorama_dict2idx = {
@@ -28,26 +32,26 @@ panorama_dict2idx = {
 
 platform_dict2idx = {
     "label2index": {
-        "cycling surface": 0,
+        "walking surface": 0,
         "driving surface": 1,
-        "fields": 2,
-        "railway": 3,
-        "tunnel": 4,
-        "walking surface": 5,
+        "cycling surface": 2,
+        "fields": 3,
+        "railway": 4,
+        "tunnel": 5,
     },
     "index2label": {
-        0: "cycling surface",
+        0: "walking surface",
         1: "driving surface",
-        2: "fields",
-        3: "railway",
-        4: "tunnel",
-        5: "walking surface",
+        2: "cycling surface",
+        3: "fields",
+        4: "railway",
+        5: "tunnel",
     },
 }
 
 quality_dict2idx = {
-    "label2index": {"good": 0, "slightly poor": 1, "very poor": 2},
-    "index2label": {0: "good", 1: "slightly poor", 2: "very poor"},
+    "label2index": {"good": 0, "very poor": 1, "slightly poor": 2},
+    "index2label": {0: "good", 1: "very poor", 2: "slightly poor"},
 }
 
 reflection_dict2idx = {
