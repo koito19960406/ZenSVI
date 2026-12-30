@@ -1,5 +1,7 @@
 """Fast, no-network tests for GSVDownloader configuration defaults."""
 
+import subprocess
+import sys
 import warnings
 
 from zensvi.download import GSVDownloader
@@ -25,3 +27,15 @@ def test_street_network_still_available():
         dl = GSVDownloader(grid=False, distance=1)
     assert dl._grid is False
     assert dl._distance == 1
+
+
+def test_downloader_import_without_streetlevel():
+    """Non-depth downloads should work even if streetlevel cannot load its native dependencies."""
+    # Use a fresh interpreter so cached downloader imports cannot hide the failure.
+    code = """
+import sys
+sys.modules["streetlevel"] = None
+from zensvi.download import GSVDownloader
+GSVDownloader(gsv_api_key="test")
+"""
+    subprocess.run([sys.executable, "-c", code], check=True)

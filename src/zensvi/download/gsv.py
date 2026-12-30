@@ -17,7 +17,6 @@ import requests
 from PIL import Image
 from shapely.errors import ShapelyDeprecationWarning
 from shapely.geometry import Point
-from streetlevel import streetview
 
 from zensvi.download.base import BaseDownloader
 from zensvi.download.utils.geoprocess import GeoProcessor
@@ -557,6 +556,9 @@ class GSVDownloader(BaseDownloader):
 
     # function to download depth images (ndarray) save to the output directory as .npy files
     def _download_depth(self, path_pid: str, dir_output: str, **kwargs) -> None:
+        # Only depth downloads need streetlevel and its native EXIF dependencies.
+        from streetlevel import streetview
+
         # read the panorama IDs
         panoids = pd.read_csv(path_pid)["panoid"].tolist()
         # create a folder within dir_output
